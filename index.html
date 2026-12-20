@@ -1,0 +1,209 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Blog</title>
+  <style>
+    /* =========================
+       QUICK CUSTOMIZATION
+       Change these colors, widths and fonts to personalize your blog.
+       ========================= */
+    :root {
+      --page-bg: #f5f0f3;
+      --panel-bg: #fffafd;
+      --text: #493e49;
+      --muted: #9a8296;
+      --accent: #b783a8;
+      --accent-light: #ead9e6;
+      --border: #dfcbdc;
+      --content-width: 1050px;
+      --font: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    a:hover { color: var(--text); }
+
+    .site {
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+    .site-header {
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+    }
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: .08em;
+    }
+    .site-header p { margin: 4px 0 0; color: var(--muted); }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .sidebar, .main-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+    .sidebar { position: sticky; top: 16px; }
+    .sidebar section + section { margin-top: 22px; }
+    h2, h3 { color: var(--accent); line-height: 1.25; }
+    h2 {
+      margin: 0 0 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.25rem;
+    }
+    h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .mood-image, .entry-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 12px auto;
+      border: 1px solid var(--border);
+    }
+    .mood-note { text-align: center; }
+    .entry-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+    .entry-list li { padding: 3px 0; }
+    .entry-list a { text-decoration: none; }
+    .entry-list a:hover { text-decoration: underline; }
+
+    .entry {
+      padding: 18px 0;
+      border-bottom: 1px dashed var(--border);
+      scroll-margin-top: 18px;
+    }
+    .entry:first-child { padding-top: 0; }
+    .entry:last-child { border-bottom: 0; }
+    .entry-date {
+      color: var(--muted);
+      font-size: .9rem;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+    .entry p { margin: 8px 0; }
+    .entry-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .entry-gallery img {
+      width: min(100%, 220px);
+      height: auto;
+      object-fit: contain;
+      border: 1px solid var(--border);
+    }
+    .top-link { display: inline-block; margin-top: 12px; font-size: .9rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 12px 8px; }
+      .columns { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .entry-list { max-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site" id="top">
+    <header class="site-header">
+      <h1>My Blog</h1>
+      <p>yapping about whatever I feel like</p>
+    </header>
+
+    <div class="columns">
+      <aside class="sidebar">
+        <section class="mood-note">
+          <h2>Current Mood</h2>
+          <!-- Replace this with your own image URL, or delete the img element. -->
+          <img class="mood-image" src="https://placehold.co/180x110/e8dce8/806780?text=current+mood" alt="Current mood">
+          <p><strong>Today...</strong> write what you're up to here.</p>
+        </section>
+
+        <section>
+          <h2>Entries</h2>
+          <!-- Each link's href must match the id of an entry below. -->
+          <ul class="entry-list">
+            <li><a href="#welcome">Welcome!</a></li>
+            <li><a href="#entry-2025-09-01">09/01/2025</a></li>
+            <li><a href="#entry-2025-08-30">08/30/2025</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Date</h2>
+          <p id="today-date">Your date widget or calendar can go here.</p>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <article class="entry" id="welcome">
+          <h3>Welcome!</h3>
+          <p>Hello, thanks for visiting my blog! This is where I post drawings, updates, and random thoughts.</p>
+          <p>Replace this text with your own introduction. You can add as many paragraphs as you like.</p>
+          <div class="entry-gallery">
+            <!-- Add images: <img src="images/my-picture.png" alt="Description"> -->
+            <img src="https://placehold.co/220x150/eadfea/806780?text=your+image" alt="Example image">
+          </div>
+        </article>
+
+        <article class="entry" id="entry-2025-09-01">
+          <div class="entry-date">09/01/2025</div>
+          <h3>Today's update</h3>
+          <p>Write your blog entry here. Add text, links, images, or anything else you want.</p>
+          <p>To add another image, copy an image element into the gallery below and change its src and alt text.</p>
+          <div class="entry-gallery">
+            <img src="https://placehold.co/220x150/e6dce9/806780?text=artwork" alt="Artwork">
+          </div>
+        </article>
+
+        <article class="entry" id="entry-2025-08-30">
+          <div class="entry-date">08/30/2025</div>
+          <h3>Another entry</h3>
+          <p>Your older blog entries can go here. Keep the id unique so the sidebar link jumps to the correct entry.</p>
+        </article>
+
+        <a class="top-link" href="#top">↑ Back to top</a>
+      </main>
+    </div>
+
+    <footer>Made with ♥ — customize this page and make it yours.</footer>
+  </div>
+</body>
+</html>
+'''
+path = Path("/mnt/data/neocities_blog_template.html")
+path.write_text(html, encoding="utf-8")
+print(path)
