@@ -134,6 +134,35 @@ html = r'''<!DOCTYPE html>
       .sidebar { position: static; }
       .entry-list { max-height: 220px; }
     }
+    
+/* WELCOME NAVIGATION BAR */
+.welcome-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  margin: 15px 0;
+  background: #eadfea;
+  border: 1px solid #dfcbdc;
+}
+
+.welcome-nav a {
+  display: inline-block;
+  padding: 6px 13px;
+  color: #806780;
+  text-decoration: none;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+
+.welcome-nav a:hover {
+  background: #fffafd;
+  border: 1px solid #b783a8;
+  color: #493e49;
+}
+
   </style>
 </head>
 <body>
@@ -177,6 +206,16 @@ html = r'''<!DOCTYPE html>
             <!-- Add images: <img src="images/my-picture.png" alt="Description"> -->
             <img src="https://placehold.co/220x150/eadfea/806780?text=your+image" alt="Example image">
           </div>
+          
+<nav class="welcome-nav">
+  <a href="index.html">Home</a>
+  <a href="#project">Project</a>
+  <a href="#contribution">Contribution</a>
+  <a href="#about">About</a>
+  <a href="#blog">Blog</a>
+  <a href="#guestbook">Guestbook</a>
+</nav>
+
         </article>
 
         <article class="entry" id="entry-2025-09-01">
