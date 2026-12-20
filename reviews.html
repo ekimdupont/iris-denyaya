@@ -1,1 +1,337 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews</title>
+
+  <style>
+    :root {
+      --page-bg: #f5f0f3;
+      --panel-bg: #fffafd;
+      --text: #493e49;
+      --muted: #9a8296;
+      --accent: #b783a8;
+      --accent-light: #ead9e6;
+      --border: #dfcbdc;
+      --content-width: 1050px;
+      --font: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 35px 20px;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    .layout {
+      max-width: var(--content-width);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: 8px;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      text-align: center;
+    }
+
+    .site-title {
+      color: var(--accent);
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    .sidebar-description {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .side-heading {
+      font-size: 15px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin: 22px 0 10px;
+    }
+
+    .ask-box {
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .ask-box textarea,
+    .ask-box input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 10px;
+      border: 1px solid var(--border);
+      background: white;
+      font-family: var(--font);
+      color: var(--text);
+      border-radius: 4px;
+    }
+
+    .ask-box textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .ask-box button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 13px;
+      font-family: var(--font);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .ask-box button:hover {
+      opacity: 0.8;
+    }
+
+    .recent-answer {
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .recent-answer a {
+      color: var(--accent);
+    }
+
+    .date-display {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    /* MAIN CONTENT */
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .page-title {
+      color: var(--accent);
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    .page-intro {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    /* REVIEW ENTRIES */
+
+    .review-entry {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-title {
+      font-size: 19px;
+      font-weight: bold;
+      margin: 0 0 10px;
+    }
+
+    .review-body {
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 12px;
+    }
+
+    .review-date {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 15px 10px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="panel sidebar">
+
+    <h1 class="site-title">My Little Corner</h1>
+
+    <p class="sidebar-description">
+      A little place for my thoughts, projects, and things I love.
+    </p>
+
+    <h3 class="side-heading">Ask Me Anything</h3>
+
+    <form class="ask-box" action="https://formspree.io/f/xaejpolj" method="POST">
+
+      <label for="question">Leave me a question!</label>
+
+      <textarea
+        id="question"
+        name="question"
+        placeholder="Write something..."
+        required
+      ></textarea>
+
+      <label for="ask-name">Your name (optional)</label>
+
+      <input
+        type="text"
+        id="ask-name"
+        name="name"
+        placeholder="Anonymous"
+      >
+
+      <label>
+        <input type="checkbox" name="anonymous" value="Yes">
+        Send anonymously
+      </label>
+
+      <br><br>
+
+      <button type="submit">Send question</button>
+
+    </form>
+
+    <h3 class="side-heading">Recent Answers</h3>
+
+    <div class="recent-answer">
+      <strong>Question:</strong> Example question<br>
+      <a href="answers.html">Read answer →</a>
+    </div>
+
+    <div class="recent-answer">
+      <strong>Question:</strong> Another example<br>
+      <a href="answers.html">Read answer →</a>
+    </div>
+
+    <p style="font-size:12px; text-align:left;">
+      <a href="answers.html" style="color:var(--accent);">
+        See all answers →
+      </a>
+    </p>
+
+    <div class="date-display" id="date"></div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="panel">
+
+    <nav>
+      <a href="index.html">About</a>
+      <a href="articles.html">Articles</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="answers.html">Answers</a>
+    </nav>
+
+    <h2 class="page-title">Reviews</h2>
+
+    <p class="page-intro">
+      Books, films, music, and other things I've enjoyed (or haven't!).
+    </p>
+
+
+    <!-- REVIEW ENTRY 1 -->
+    <article class="review-entry">
+
+      <h3 class="review-title">Your First Review Title</h3>
+
+      <p class="review-body">
+        Write your review here. You can make this as short or as long
+        as you want. Talk about what you liked, what you disliked,
+        your favourite details, or simply your overall thoughts.
+      </p>
+
+      <p class="review-date">Published: 20 December 2026</p>
+
+    </article>
+
+
+    <!-- REVIEW ENTRY 2 -->
+    <article class="review-entry">
+
+      <h3 class="review-title">Your Second Review Title</h3>
+
+      <p class="review-body">
+        This is another example review. Replace this text with your own
+        thoughts and opinions whenever you want.
+      </p>
+
+      <p class="review-date">Published: 15 December 2026</p>
+
+    </article>
+
+
+    <!-- COPY A REVIEW ENTRY ABOVE TO ADD ANOTHER ONE -->
+
+  </main>
+
+</div>
+
+<script>
+  const dateElement = document.getElementById("date");
+  const today = new Date();
+
+  dateElement.textContent = today.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+</script>
+
+</body>
+</html>
+
