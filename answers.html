@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Answers ♡</title>
+
+  <style>
+    :root {
+      --page-bg: #f5f0f3;
+      --panel-bg: #fffafd;
+      --text: #493e49;
+      --muted: #9a8296;
+      --accent: #b783a8;
+      --accent-light: #ead9e6;
+      --border: #dfcbdc;
+      --font: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .site {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .site-header,
+    .main-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .site-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .site-header p {
+      color: var(--muted);
+    }
+
+    h2, h3 {
+      color: var(--accent);
+    }
+
+    .welcome-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      background: var(--accent-light);
+      border: 1px solid var(--border);
+    }
+
+    .welcome-nav a {
+      padding: 6px 13px;
+      color: #806780;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .welcome-nav a:hover {
+      background: var(--panel-bg);
+    }
+
+    .entry {
+      padding: 18px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .entry-date {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 6px;
+    }
+
+    .entry h3 {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="site">
+
+  <header class="site-header">
+    <h1>Answers ♡</h1>
+    <p>Questions from my lovely visitors</p>
+  </header>
+
+  <main class="main-panel">
+
+    <nav class="welcome-nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="answers.html">Answers</a>
+    </nav>
+
+    <h2>Answered questions ♡</h2>
+
+    <!-- COPY THIS ARTICLE WHENEVER YOU WANT TO ADD AN ANSWER -->
+
+    <article class="entry">
+
+      <div class="entry-date">Anonymous</div>
+
+      <h3>What's your favourite book?</h3>
+
+      <p>
+        Write your answer here!
+      </p>
+
+    </article>
+
+    <!-- ANOTHER EXAMPLE -->
+
+    <article class="entry">
+
+      <div class="entry-date">Reader</div>
+
+      <h3>What inspired your blog?</h3>
+
+      <p>
+        Write your answer here!
+      </p>
+
+    </article>
+
+    <p>
+      <a href="index.html">← Back to my blog</a>
+    </p>
+
+  </main>
+
+  <footer>
+    Made with ♥
+  </footer>
+
+</div>
+
+</body>
+</html>
