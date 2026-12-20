@@ -1,16 +1,16 @@
 from pathlib import Path
 
-html = r'''<!DOCTYPE html>
+out = Path("/mnt/data/github_blog")
+out.mkdir(exist_ok=True)
+
+index_html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My Blog</title>
   <style>
-    /* =========================
-       QUICK CUSTOMIZATION
-       Change these colors, widths and fonts to personalize your blog.
-       ========================= */
+    /* CUSTOMIZE YOUR BLOG COLORS AND WIDTH HERE */
     :root {
       --page-bg: #f5f0f3;
       --panel-bg: #fffafd;
@@ -36,10 +36,7 @@ html = r'''<!DOCTYPE html>
     a { color: var(--accent); }
     a:hover { color: var(--text); }
 
-    .site {
-      max-width: var(--content-width);
-      margin: 0 auto;
-    }
+    .site { max-width: var(--content-width); margin: 0 auto; }
     .site-header {
       text-align: center;
       padding: 20px;
@@ -56,7 +53,7 @@ html = r'''<!DOCTYPE html>
 
     .columns {
       display: grid;
-      grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+      grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
       gap: 18px;
       align-items: start;
     }
@@ -64,6 +61,7 @@ html = r'''<!DOCTYPE html>
       background: var(--panel-bg);
       border: 1px solid var(--border);
       padding: 18px;
+      min-width: 0;
     }
     .sidebar { position: sticky; top: 16px; }
     .sidebar section + section { margin-top: 22px; }
@@ -75,24 +73,86 @@ html = r'''<!DOCTYPE html>
       font-size: 1.25rem;
     }
     h3 { margin: 0 0 8px; font-size: 1.25rem; }
-    .mood-image, .entry-image {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 12px auto;
+
+    /* Main navigation */
+    .welcome-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      margin: 0 0 18px;
+      background: var(--accent-light);
       border: 1px solid var(--border);
     }
-    .mood-note { text-align: center; }
-    .entry-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      max-height: 340px;
-      overflow-y: auto;
+    .welcome-nav a {
+      display: inline-block;
+      padding: 6px 13px;
+      color: #806780;
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: .2s;
     }
-    .entry-list li { padding: 3px 0; }
-    .entry-list a { text-decoration: none; }
-    .entry-list a:hover { text-decoration: underline; }
+    .welcome-nav a:hover, .welcome-nav a:focus {
+      background: var(--panel-bg);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Ask Me Anything form */
+    .ask-box { text-align: center; }
+    .ask-box p { margin: 8px 0; }
+    .ask-box textarea {
+      display: block;
+      width: 100%;
+      min-height: 115px;
+      resize: vertical;
+      padding: 10px;
+      background: var(--panel-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font: inherit;
+    }
+    .ask-box input[type="text"] {
+      width: 100%;
+      padding: 9px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      background: var(--panel-bg);
+      color: var(--text);
+      font: inherit;
+    }
+    .anonymous-label {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: .9rem;
+    }
+    .ask-box button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin-top: 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent-light);
+      color: #806780;
+      cursor: pointer;
+      font: inherit;
+    }
+    .ask-box button:hover { background: var(--accent); color: white; }
+    .ask-small { color: var(--muted); font-size: 12px; }
+
+    .question-preview {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      overflow-wrap: anywhere;
+    }
+    .question-preview:last-of-type { border-bottom: 0; }
+    .question-preview p { margin: 5px 0 0; }
+    .all-answers { display: inline-block; margin-top: 10px; }
 
     .entry {
       padding: 18px 0;
@@ -132,37 +192,7 @@ html = r'''<!DOCTYPE html>
       body { padding: 12px 8px; }
       .columns { grid-template-columns: 1fr; }
       .sidebar { position: static; }
-      .entry-list { max-height: 220px; }
     }
-    
-/* WELCOME NAVIGATION BAR */
-.welcome-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  margin: 15px 0;
-  background: #eadfea;
-  border: 1px solid #dfcbdc;
-}
-
-.welcome-nav a {
-  display: inline-block;
-  padding: 6px 13px;
-  color: #806780;
-  text-decoration: none;
-  font-size: 14px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-}
-
-.welcome-nav a:hover {
-  background: #fffafd;
-  border: 1px solid #b783a8;
-  color: #493e49;
-}
-
   </style>
 </head>
 <body>
@@ -174,54 +204,77 @@ html = r'''<!DOCTYPE html>
 
     <div class="columns">
       <aside class="sidebar">
-        <section class="mood-note">
-          <h2>Current Mood</h2>
-          <!-- Replace this with your own image URL, or delete the img element. -->
-          <img class="mood-image" src="https://placehold.co/180x110/e8dce8/806780?text=current+mood" alt="Current mood">
-          <p><strong>Today...</strong> write what you're up to here.</p>
+        <section class="ask-box">
+          <h2>Ask Me Anything ♡</h2>
+          <p>Have a question? Leave me a message!</p>
+
+          <!-- Replace YOUR_FORM_ID with your Formspree form ID.
+               Formspree setup: https://formspree.io/ -->
+          <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <textarea name="question" placeholder="Write your question here..." required></textarea>
+
+            <label class="anonymous-label">
+              <input type="checkbox" name="anonymous" value="Yes" id="anonymous">
+              Send anonymously
+            </label>
+
+            <input type="text" name="name" id="ask-name" placeholder="Your name (optional)">
+
+            <button type="submit">Send question ♡</button>
+          </form>
+          <p class="ask-small">You can ask anonymously if you prefer!</p>
         </section>
 
-        <section>
-          <h2>Entries</h2>
-          <!-- Each link's href must match the id of an entry below. -->
-         
+        <section class="recent-answers">
+          <h2>Recently answered ♡</h2>
+
+          <!-- Edit these previews yourself when you publish new answers. -->
+          <div class="question-preview">
+            <strong>Q: What's your favourite book?</strong>
+            <p>A: Add your answer here...</p>
+          </div>
+
+          <div class="question-preview">
+            <strong>Q: What inspired your blog?</strong>
+            <p>A: Add your answer here...</p>
+          </div>
+
+          <a class="all-answers" href="answers.html">See all answers →</a>
         </section>
 
         <section>
           <h2>Date</h2>
-          <p id="today-date">Your date widget or calendar can go here.</p>
+          <p id="today-date"></p>
         </section>
       </aside>
 
       <main class="main-panel">
-        <article class="entry">
-        
-          
-<nav class="welcome-nav">
-  <a href="index.html">Home</a>
-  <a href="#project">Project</a>
-  <a href="#contribution">Contribution</a>
-  <a href="#about">About</a>
-  <a href="#blog">Blog</a>
-  <a href="#guestbook">Guestbook</a>
-</nav>
+        <nav class="welcome-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#articles">Articles</a>
+          <a href="#reviews">Reviews</a>
+          <a href="answers.html">Answers</a>
+        </nav>
 
+        <!-- The old welcome paragraphs and placeholder image have been removed. -->
+        <article class="entry" id="about">
+          <h3>About</h3>
+          <p>Write a little introduction about yourself here whenever you're ready. ♡</p>
         </article>
 
-        <article class="entry" id="entry-2025-09-01">
+        <article class="entry" id="articles">
+          <h3>Articles</h3>
           <div class="entry-date">09/01/2025</div>
-          <h3>Today's update</h3>
-          <p>Write your blog entry here. Add text, links, images, or anything else you want.</p>
-          <p>To add another image, copy an image element into the gallery below and change its src and alt text.</p>
+          <p>Write your article here. You can add paragraphs, links, images, and more.</p>
           <div class="entry-gallery">
-            <img src="https://placehold.co/220x150/e6dce9/806780?text=artwork" alt="Artwork">
+            <img src="https://placehold.co/220x150/e6dce9/806780?text=artwork" alt="Replace with your own image">
           </div>
         </article>
 
-        <article class="entry" id="entry-2025-08-30">
+        <article class="entry" id="reviews">
+          <h3>Reviews</h3>
           <div class="entry-date">08/30/2025</div>
-          <h3>Another entry</h3>
-          <p>Your older blog entries can go here. Keep the id unique so the sidebar link jumps to the correct entry.</p>
+          <p>Write your reviews here. Replace this sample text with your own review.</p>
         </article>
 
         <a class="top-link" href="#top">↑ Back to top</a>
@@ -230,9 +283,123 @@ html = r'''<!DOCTYPE html>
 
     <footer>Made with ♥ — customize this page and make it yours.</footer>
   </div>
+
+  <script>
+    // Show today's date automatically.
+    document.getElementById("today-date").textContent =
+      new Date().toLocaleDateString(undefined, {
+        year: "numeric", month: "long", day: "numeric"
+      });
+
+    // Hide the name field when the visitor chooses anonymous.
+    const anonymousCheckbox = document.getElementById("anonymous");
+    const nameField = document.getElementById("ask-name");
+
+    anonymousCheckbox.addEventListener("change", function () {
+      nameField.style.display = this.checked ? "none" : "block";
+      if (this.checked) nameField.value = "";
+    });
+  </script>
 </body>
 </html>
 '''
-path = Path("/mnt/data/neocities_blog_template.html")
-path.write_text(html, encoding="utf-8")
-print(path)
+
+answers_html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Answers ♡</title>
+  <style>
+    :root {
+      --page-bg: #f5f0f3;
+      --panel-bg: #fffafd;
+      --text: #493e49;
+      --muted: #9a8296;
+      --accent: #b783a8;
+      --accent-light: #ead9e6;
+      --border: #dfcbdc;
+      --font: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 28px 16px; background: var(--page-bg);
+      color: var(--text); font-family: var(--font); line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    .site { max-width: 850px; margin: 0 auto; }
+    .site-header, .main-panel {
+      background: var(--panel-bg); border: 1px solid var(--border); padding: 20px;
+    }
+    .site-header { text-align: center; margin-bottom: 18px; }
+    .site-header h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+    .site-header p { color: var(--muted); margin: 4px 0 0; }
+    h2, h3 { color: var(--accent); }
+    .welcome-nav {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      padding: 12px; margin-bottom: 18px; background: var(--accent-light);
+      border: 1px solid var(--border);
+    }
+    .welcome-nav a {
+      padding: 6px 13px; color: #806780; text-decoration: none;
+      font-size: 14px; border: 1px solid transparent;
+    }
+    .welcome-nav a:hover { background: var(--panel-bg); border-color: var(--accent); }
+    .entry { padding: 18px 0; border-bottom: 1px dashed var(--border); }
+    .entry-date { color: var(--muted); font-size: .9rem; }
+    footer { text-align: center; color: var(--muted); padding: 18px; }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="site-header">
+      <h1>Answers ♡</h1>
+      <p>Questions from my lovely visitors</p>
+    </header>
+
+    <main class="main-panel">
+      <nav class="welcome-nav" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#articles">Articles</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="answers.html">Answers</a>
+      </nav>
+
+      <h2>Answered questions</h2>
+
+      <!-- Add a new article for each question you choose to answer. -->
+      <article class="entry">
+        <div class="entry-date">Anonymous</div>
+        <h3>What's your favourite book?</h3>
+        <p>Write your answer here...</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-date">Reader</div>
+        <h3>What inspired your blog?</h3>
+        <p>Write your answer here...</p>
+      </article>
+
+      <p><a href="index.html">← Back to the blog</a></p>
+    </main>
+
+    <footer>Made with ♥</footer>
+  </div>
+</body>
+</html>
+'''
+
+(out / "index.html").write_text(index_html, encoding="utf-8")
+(out / "answers.html").write_text(answers_html, encoding="utf-8")
+
+# Package both files for convenient upload to the GitHub repository.
+import zipfile
+zip_path = Path("/mnt/data/github_blog_files.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(out / "index.html", "index.html")
+    z.write(out / "answers.html", "answers.html")
+
+print("Created:", out / "index.html")
+print("Created:", out / "answers.html")
+print("Created:", zip_path)
