@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me</title>
 
   <style>
     :root {
@@ -19,227 +19,223 @@
       --font: Georgia, "Times New Roman", serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      padding: 28px 16px;
+      padding: 35px 20px;
       background: var(--page-bg);
       color: var(--text);
       font-family: var(--font);
-      line-height: 1.65;
     }
 
-    a { color: var(--accent); }
-    a:hover { color: var(--text); }
-
-    .site {
+    .layout {
       max-width: var(--content-width);
-      margin: 0 auto;
-    }
-
-    .site-header {
-      text-align: center;
-      padding: 20px;
-      margin-bottom: 18px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border);
-    }
-
-    .site-header h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3rem);
-      letter-spacing: .08em;
-    }
-
-    .site-header p {
-      margin: 4px 0 0;
-      color: var(--muted);
-    }
-
-    .columns {
+      margin: auto;
       display: grid;
-      grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
-      gap: 18px;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
       align-items: start;
     }
 
-    .sidebar, .main-panel {
+    .panel {
       background: var(--panel-bg);
       border: 1px solid var(--border);
-      padding: 18px;
-      min-width: 0;
+      padding: 22px;
+      border-radius: 8px;
     }
+
+    /* SIDEBAR */
 
     .sidebar {
-      position: sticky;
-      top: 16px;
-    }
-
-    .sidebar section + section {
-      margin-top: 22px;
-    }
-
-    h2, h3 {
-      color: var(--accent);
-      line-height: 1.25;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--border);
-      font-size: 1.25rem;
-    }
-
-    h3 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-    }
-
-    /* NAVIGATION */
-    .welcome-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px;
-      margin: 0 0 18px;
-      background: var(--accent-light);
-      border: 1px solid var(--border);
-    }
-
-    .welcome-nav a {
-      display: inline-block;
-      padding: 6px 13px;
-      color: #806780;
-      text-decoration: none;
-      font-size: 14px;
-      border: 1px solid transparent;
-      transition: .2s;
-    }
-
-    .welcome-nav a:hover,
-    .welcome-nav a:focus {
-      background: var(--panel-bg);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    /* ASK ME ANYTHING */
-    .ask-box {
       text-align: center;
     }
 
-    .ask-box p {
-      margin: 8px 0;
+    .site-title {
+      color: var(--accent);
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    .sidebar-description {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .side-heading {
+      font-size: 15px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin: 22px 0 10px;
+    }
+
+    .ask-box {
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .ask-box textarea,
+    .ask-box input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 10px;
+      border: 1px solid var(--border);
+      background: white;
+      font-family: var(--font);
+      color: var(--text);
+      border-radius: 4px;
     }
 
     .ask-box textarea {
-      display: block;
-      width: 100%;
-      min-height: 115px;
+      min-height: 85px;
       resize: vertical;
-      padding: 10px;
-      background: var(--panel-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font: inherit;
-    }
-
-    .ask-box input[type="text"] {
-      width: 100%;
-      padding: 9px;
-      margin: 10px 0;
-      border: 1px solid var(--border);
-      background: var(--panel-bg);
-      color: var(--text);
-      font: inherit;
-    }
-
-    .anonymous-label {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-      justify-content: center;
-      margin-top: 10px;
-      font-size: .9rem;
     }
 
     .ask-box button {
-      display: block;
-      width: 100%;
-      padding: 10px;
-      margin-top: 12px;
-      border: 1px solid var(--accent);
-      background: var(--accent-light);
-      color: #806780;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 13px;
+      font-family: var(--font);
       cursor: pointer;
-      font: inherit;
+      border-radius: 4px;
     }
 
     .ask-box button:hover {
-      background: var(--accent);
-      color: white;
+      opacity: 0.8;
     }
 
-    .ask-small {
+    .recent-answer {
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .recent-answer a {
+      color: var(--accent);
+    }
+
+    .date-display {
       color: var(--muted);
       font-size: 12px;
+      margin-top: 20px;
     }
 
-    /* RECENT ANSWERS */
-    .question-preview {
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      overflow-wrap: anywhere;
+    /* NAVIGATION */
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .question-preview:last-of-type {
-      border-bottom: 0;
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 15px;
     }
 
-    .question-preview p {
-      margin: 5px 0 0;
+    nav a:hover {
+      text-decoration: underline;
     }
 
-    .all-answers {
-      display: inline-block;
-      margin-top: 10px;
+    /* FIXED INTRODUCTION SECTION */
+
+    .intro-section {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--panel-bg);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 5px;
     }
 
-    /* MAIN CONTENT */
+    .intro-layout {
+      display: grid;
+      grid-template-columns: 1fr 170px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .page-title {
+      color: var(--accent);
+      font-size: 27px;
+      margin: 0 0 12px;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .intro-picture {
+      width: 170px;
+      height: 190px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    /* JOURNAL ENTRIES */
+
+    .entries-heading {
+      color: var(--accent);
+      font-size: 20px;
+      margin: 25px 0 5px;
+    }
+
     .entry {
-      padding: 18px 0;
-      border-bottom: 1px dashed var(--border);
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
     }
 
-    .entry:first-child {
-      padding-top: 0;
+    .entry-text {
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0 0 12px;
     }
 
-    .entry:last-child {
-      border-bottom: 0;
-    }
-
-    footer {
-      text-align: center;
+    .entry-date {
       color: var(--muted);
-      padding: 18px;
-      font-size: .9rem;
+      font-size: 12px;
+      margin: 0;
     }
+
+    /* MOBILE */
 
     @media (max-width: 700px) {
       body {
-        padding: 12px 8px;
+        padding: 15px 10px;
       }
 
-      .columns {
+      .layout {
         grid-template-columns: 1fr;
       }
 
-      .sidebar {
-        position: static;
+      .intro-layout {
+        grid-template-columns: 1fr 110px;
+        gap: 12px;
+      }
+
+      .intro-picture {
+        width: 110px;
+        height: 140px;
+      }
+
+      .intro-text {
+        font-size: 13px;
       }
     }
   </style>
@@ -247,158 +243,158 @@
 
 <body>
 
-<div class="site">
+<div class="layout">
 
-  <header class="site-header">
-    <h1>My Blog</h1>
-    <p>yapping about whatever I feel like</p>
-  </header>
+  <!-- SIDEBAR -->
+  <aside class="panel sidebar">
 
-  <div class="columns">
+    <h1 class="site-title">My Little Corner</h1>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <p class="sidebar-description">
+      A little place for my thoughts, projects, and things I love.
+    </p>
 
-      <!-- ASK ME ANYTHING -->
-      <section class="ask-box">
+    <h3 class="side-heading">Ask Me Anything</h3>
 
-        <h2>Ask Me Anything ♡</h2>
+    <form class="ask-box" action="https://formspree.io/f/xaejpolj" method="POST">
 
-        <p>Have a question? Leave me a message!</p>
+      <label for="question">Leave me a question!</label>
 
-        <form action="https://formspree.io/f/xaejpolj"
-              method="POST">
+      <textarea
+        id="question"
+        name="question"
+        placeholder="Write something..."
+        required
+      ></textarea>
 
-          <textarea
-            name="question"
-            placeholder="Write your question here..."
-            required></textarea>
+      <label for="ask-name">Your name (optional)</label>
 
-          <label class="anonymous-label">
-            <input
-              type="checkbox"
-              name="anonymous"
-              value="Yes"
-              id="anonymous">
-            Send anonymously
-          </label>
+      <input
+        type="text"
+        id="ask-name"
+        name="name"
+        placeholder="Anonymous"
+      >
 
-          <input
-            type="text"
-            name="name"
-            id="ask-name"
-            placeholder="Your name (optional)">
+      <label>
+        <input type="checkbox" name="anonymous" value="Yes">
+        Send anonymously
+      </label>
 
-          <button type="submit">
-            Send question ♡
-          </button>
+      <br><br>
 
-        </form>
+      <button type="submit">Send question</button>
 
-        <p class="ask-small">
-          You can ask anonymously if you prefer!
-        </p>
+    </form>
 
-      </section>
+    <h3 class="side-heading">Recent Answers</h3>
 
-      <!-- RECENT ANSWERS -->
-      <section class="recent-answers">
+    <div class="recent-answer">
+      <strong>Question:</strong> Example question<br>
+      <a href="answers.html">Read answer →</a>
+    </div>
 
-        <h2>Recently answered ♡</h2>
+    <div class="recent-answer">
+      <strong>Question:</strong> Another example<br>
+      <a href="answers.html">Read answer →</a>
+    </div>
 
-        <!-- EDIT THESE WHEN YOU PUBLISH NEW ANSWERS -->
+    <p style="font-size:12px; text-align:left;">
+      <a href="answers.html" style="color:var(--accent);">
+        See all answers →
+      </a>
+    </p>
 
-        <div class="question-preview">
-          <strong>Q: What's your favourite book?</strong>
-          <p>A: Add your answer here...</p>
+    <div class="date-display" id="date"></div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="panel">
+
+    <nav>
+      <a href="index.html">About</a>
+      <a href="articles.html">Articles</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="answers.html">Answers</a>
+    </nav>
+
+
+    <!-- INTRODUCTION: STAYS AT THE TOP WHILE SCROLLING -->
+    <section class="intro-section">
+
+      <div class="intro-layout">
+
+        <div>
+          <h2 class="page-title">About Me</h2>
+
+          <p class="intro-text">
+            Hello and welcome to my little corner of the internet!
+            <br><br>
+            Write your introduction here. Tell visitors a little about
+            yourself, your interests, what you do, or anything else
+            you'd like them to know.
+          </p>
         </div>
 
-        <div class="question-preview">
-          <strong>Q: What inspired your blog?</strong>
-          <p>A: Add your answer here...</p>
-        </div>
+        <img
+          class="intro-picture"
+          src="images/about-picture.jpg"
+          alt="A picture of me"
+        >
 
-        <a class="all-answers" href="answers.html">
-          See all answers →
-        </a>
+      </div>
 
-      </section>
+    </section>
 
-      <!-- DATE -->
-      <section>
-        <h2>Date</h2>
-        <p id="today-date"></p>
-      </section>
 
-    </aside>
+    <!-- ENTRIES -->
+    <h2 class="entries-heading">Little Updates</h2>
 
-    <!-- MAIN PAGE -->
-    <main class="main-panel">
 
-      <!-- ALL LINKS OPEN SEPARATE HTML FILES -->
-      <nav class="welcome-nav" aria-label="Main navigation">
+    <!-- ENTRY 1 -->
+    <article class="entry">
 
-        <a href="index.html">About</a>
+      <p class="entry-text">
+        Write your first update here. You can write about something
+        that happened recently, share your thoughts, or simply leave
+        a little note for visitors.
+      </p>
 
-        <a href="articles.html">Articles</a>
+      <p class="entry-date">20 December 2026</p>
 
-        <a href="reviews.html">Reviews</a>
+    </article>
 
-        <a href="answers.html">Answers</a>
 
-      </nav>
+    <!-- ENTRY 2 -->
+    <article class="entry">
 
-      <!-- ABOUT PAGE CONTENT -->
-      <article class="entry">
+      <p class="entry-text">
+        Write another update here. Each entry can be as long or as
+        short as you like.
+      </p>
 
-        <h3>About</h3>
+      <p class="entry-date">15 December 2026</p>
 
-        <p>
-          Welcome to my little corner of the internet ♡
-        </p>
+    </article>
 
-        <!-- Write your introduction here -->
 
-      </article>
+    <!-- COPY AN ENTRY ABOVE TO ADD ANOTHER ONE -->
 
-    </main>
-
-  </div>
-
-  <footer>
-    Made with ♥ — customize this page and make it yours.
-  </footer>
+  </main>
 
 </div>
 
 <script>
+  const dateElement = document.getElementById("date");
+  const today = new Date();
 
-  // AUTOMATIC DATE
-  document.getElementById("today-date").textContent =
-    new Date().toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
-
-  // ANONYMOUS OPTION
-  const anonymousCheckbox =
-    document.getElementById("anonymous");
-
-  const nameField =
-    document.getElementById("ask-name");
-
-  anonymousCheckbox.addEventListener("change", function () {
-
-    nameField.style.display =
-      this.checked ? "none" : "block";
-
-    if (this.checked) {
-      nameField.value = "";
-    }
-
+  dateElement.textContent = today.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
   });
-
 </script>
 
 </body>
